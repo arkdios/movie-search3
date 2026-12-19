@@ -53,9 +53,6 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
     }
 
     async function fetchWatchlist() {
-        // TODO 21: 
-        // Send GET /api/watchlist with credentials: "include". 
-        // If response.ok is true, save the returned array in watchlist state. 
         try {
             // GET the logged-in user's watchlist
             const response = await fetch("/api/watchlist", {
@@ -73,12 +70,6 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
     }
 
     async function handleLogout() {
-        // TODO 22: 
-        // Send POST /api/logout with credentials: "include". 
-        // If successful: 
-        // 1. setLoggedInUser(null) 
-        // 2. setWatchlist([]) 
-        // 3. navigate("/") 
         try {
             const response = await fetch("/api/logout", {
                 method: "POST",
@@ -97,10 +88,6 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
     }
 
     async function addToWatchlist(movie) {
-        // TODO 23: 
-        // Send POST /api/watchlist with JSON movie data. 
-        // Include headers and credentials: "include". 
-        // After a successful response, call fetchWatchlist() again. 
         try {
             // Send the whole movie object as JSON
             const response = await fetch("/api/watchlist", {
@@ -126,9 +113,6 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
     }
 
     async function removeFromWatchlist(imdbID) {
-        // TODO 24: 
-        // Send DELETE /api/watchlist/:imdbID with credentials: "include". 
-        // After a successful response, call fetchWatchlist() again. 
         try {
             // The imdbID goes in the URL path
             const response = await fetch(`/api/watchlist/${encodeURIComponent(imdbID)}`, {

@@ -88,9 +88,6 @@ app.post("/api/register", async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        // TODO 1: 
-        // Validate missing fields. 
-        // Validate username and password with the helper functions. 
         if (!username || !password) {
             return res.status(400).json({ message: "Username and password are required." });
         }
@@ -109,9 +106,6 @@ app.post("/api/register", async (req, res) => {
             });
         }
 
-        // TODO 2: 
-        // Check whether the username already exists using User.findOne(...). 
-        // If it exists, return status 400. 
         const existingUser = await User.findOne({ username });
         if (existingUser) {
             return res.status(400).json({ message: "That username is already taken." });
@@ -119,8 +113,6 @@ app.post("/api/register", async (req, res) => {
 
         const passwordHash = await bcrypt.hash(password, 10);
 
-        // TODO 3: 
-        // Create the new user document with User.create({ username, passwordHash }). 
         await User.create({ username, passwordHash });
 
         res.status(201).json({ message: "Registration successful." });
@@ -133,15 +125,10 @@ app.post("/api/login", async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        // TODO 4: 
-        // Validate missing fields. 
         if (!username || !password || typeof username !== "string" || typeof password !== "string") {
             return res.status(400).json({ message: "Username and password are required." });
         }
 
-        // TODO 5: 
-        // Find the user with User.findOne({ username }). 
-        // If no user is found, return status 401. 
         const user = await User.findOne({ username });
         if (!user) {
             return res.status(401).json({ message: "Invalid username or password." });
@@ -149,9 +136,6 @@ app.post("/api/login", async (req, res) => {
 
         const passwordMatches = await bcrypt.compare(password, user.passwordHash);
 
-        // TODO 6: 
-        // If the password does not match, return status 401. 
-        // If it does match, set req.session.username = username. 
         if (!passwordMatches) {
             return res.status(401).json({ message: "Invalid username or password." });
         }
@@ -185,9 +169,6 @@ app.get("/api/me", (req, res) => {
 
 app.get("/api/watchlist", requireLogin, async (req, res) => {
     try {
-        // TODO 7: 
-        // Use WatchlistItem.find({ username: req.session.username }) 
-        // and sort by newest first with .sort({ createdAt: -1 }). 
         const items = await WatchlistItem.find({ username: req.session.username })
             .sort({ createdAt: -1, _id: -1 });
 
@@ -203,23 +184,15 @@ app.post("/api/watchlist", requireLogin, async (req, res) => {
         const username = req.session.username;
         const movie = req.body;
 
-        // TODO 8: 
-        // Validate that movie.imdbID and movie.Title exist. 
         if (!movie || typeof movie.imdbID !== "string" || !movie.imdbID || typeof movie.Title !== "string" || !movie.Title) {
             return res.status(400).json({ message: "Movie must have an imdbID and a Title." });
         }
 
-        // TODO 9: 
-        // Check for a duplicate with 
-        // WatchlistItem.findOne({ username, imdbID: movie.imdbID }). 
-        // If it already exists, return status 400. 
         const alreadyExists = await WatchlistItem.findOne({ username, imdbID: movie.imdbID });
         if (alreadyExists) {
             return res.status(400).json({ message: "That movie is already in your watchlist." });
         }
 
-        // TODO 10: 
-        // Create the new watchlist item with WatchlistItem.create(...). 
         await WatchlistItem.create({
             username,
             imdbID: movie.imdbID,
@@ -240,9 +213,6 @@ app.delete("/api/watchlist/:imdbID", requireLogin, async (req, res) => {
         const username = req.session.username;
         const imdbID = req.params.imdbID;
 
-        // TODO 11: 
-        // Remove the item with 
-        // WatchlistItem.findOneAndDelete({ username, imdbID }). 
         const deleted = await WatchlistItem.findOneAndDelete({ username, imdbID });
         if (!deleted) {
             return res.status(404).json({ message: "That movie is not in your watchlist." });
@@ -259,8 +229,6 @@ app.delete("/api/watchlist/:imdbID", requireLogin, async (req, res) => {
 // ==========================================
 
 app.get("/api/report/recent", requireLogin, async (req, res) => {
-    // TODO 12: 
-    // All saved movies for the logged-in user, newest first. Use req.session.username to provide logged in user
     try {
         const movies = await WatchlistItem.find({ username: req.session.username })
             .sort({ createdAt: -1, _id: -1 });
@@ -284,7 +252,6 @@ app.get("/api/report/search", requireLogin, async (req, res) => {
 });
 
 app.get("/api/report/year/:year", requireLogin, async (req, res) => {
-
     const movies = await WatchlistItem.find({
         username: req.session.username,
         Year: req.params.year
@@ -294,8 +261,6 @@ app.get("/api/report/year/:year", requireLogin, async (req, res) => {
 });
 
 app.get("/api/report/count", requireLogin, async (req, res) => {
-    // TODO 13: 
-    // Number of saved movies for the logged-in user. Use req.session.username to provide logged in user. Use countDocuments() to calculate this. 
     try {
         // countDocuments counts the documents that match the filter.
         const count = await WatchlistItem.countDocuments({ username: req.session.username });

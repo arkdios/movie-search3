@@ -16,11 +16,6 @@ export default function AuthPage({ setLoggedInUser }) {
     async function handleRegister(e) {
         e.preventDefault();
 
-        // TODO 19: 
-        // Send POST /api/register with JSON data. 
-        // Include headers: { "Content-Type": "application/json" }. 
-        // Include credentials: "include". 
-        // Show the returned message in setMessage(...). 
         try {
             // POST sends data to the server. JSON.stringify turns the object into JSON text
             // credentials: "include" lets the browser send and save the session cookie
@@ -52,13 +47,6 @@ export default function AuthPage({ setLoggedInUser }) {
     async function handleLogin(e) {
         e.preventDefault();
 
-        // TODO 20: 
-        // Send POST /api/login with JSON data. 
-        // Include headers and credentials: "include". 
-        // If response.ok is true: 
-        // 1. setLoggedInUser(data.username) 
-        // 2. navigate("/app") 
-        // Otherwise show the returned message. 
         try {
             const response = await fetch("/api/login", {
                 method: "POST",
